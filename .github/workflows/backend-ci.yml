@@ -1,0 +1,41 @@
+name: Backend CI
+
+on:
+  push:
+    branches:
+      - development
+      - sit
+      - uat
+      - main
+
+  pull_request:
+    branches:
+      - development
+      - sit
+      - uat
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-build:
+    name: Backend Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore Dependencies
+        run: dotnet restore Backend/Helpdesk.Api/Helpdesk.Api.csproj
+
+      - name: Build Web API
+        run: dotnet build Backend/Helpdesk.Api/Helpdesk.Api.csproj --configuration Release --no-restore
