@@ -1,0 +1,36 @@
+# .NET Backend
+**/bin/
+**/obj/
+.vs/
+*.csproj.user
+*.suo
+
+# React Frontend
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local Configuration
+**/appsettings.Development.json
+**/appsettings.Local.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
